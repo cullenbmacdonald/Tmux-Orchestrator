@@ -1,0 +1,19 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(PROJECT_NAME=\"twitter-clone\")",
+      "Bash(PROJECT_PATH=\"$HOME/dev/$PROJECT_NAME\")",
+      "Bash(tmux new-session:*)",
+      "Bash(tmux list-sessions:*)",
+      "Bash(tmux rename-window:*)",
+      "Bash(tmux new-window:*)",
+      "Bash(tmux list-windows:*)",
+      "Bash(tmux send-keys:*)",
+      "Bash($ORCHESTRATOR_SEND_SCRIPT twitter-clone:0 \"You are the Product Manager for a Twitter clone project. Your primary responsibility is to define the product vision, features, and user experience BEFORE engineering begins.\n\nYour first task is to articulate a comprehensive product specification for our ''simple Twitter clone'' including:\n\n1. **Core User Stories**: What can users do?\n2. **Essential Features**: Tweet posting, timeline, user profiles, following/followers\n3. **MVP Scope**: What''s the minimum viable version?\n4. **Technical Architecture**: High-level system design\n5. **User Flow**: Key user journeys through the app\n6. **Data Models**: What data structures do we need?\n\nPlease create a detailed product requirements document (PRD) that will guide our engineering teams. Focus on the user experience and business logic rather than implementation details.\n\nOnce you complete the PRD, you''ll hand this off to our Project Manager to coordinate the engineering execution with our frontend and backend teams.\")",
+      "Bash(tmux capture-pane:*)",
+      "Bash(echo:*)",
+      "Bash(pkill:*)"
+    ],
+    "deny": []
+  }
+}
