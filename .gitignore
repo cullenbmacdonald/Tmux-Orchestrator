@@ -1,0 +1,26 @@
+# User-specific configuration (generated during setup)
+config.env
+
+# Runtime files
+next_check_note.txt
+
+# Backup files created during updates
+*.backup
+
+# OS-specific files
+.DS_Store
+Thumbs.db
+
+# Editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+
+
+# Log files (if registry directory is created)
+registry/logs/
+registry/sessions.json
+registry/notes/

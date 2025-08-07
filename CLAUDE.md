@@ -157,7 +157,7 @@ AN ALL NEW SESSION
 ```bash
 # Create session with project name (use hyphens for spaces)
 PROJECT_NAME="new-project"  # or whatever the folder is called
-PROJECT_PATH="/Users/cmacdonald/dev/$PROJECT_NAME"
+PROJECT_PATH="$ORCHESTRATOR_DEV_DIR/$PROJECT_NAME"
 tmux new-session -d -s $PROJECT_NAME -c "$PROJECT_PATH"
 ```
 
@@ -395,7 +395,7 @@ tmux new-window -t [session] -n "TEMP-CodeReview"
 ```bash
 # 1. Capture complete conversation
 tmux capture-pane -t [session]:[window] -S - -E - > \
-  ~/dev/Tmux-Orchestrator/registry/logs/[session]_[role]_$(date +%Y%m%d_%H%M%S).log
+  $ORCHESTRATOR_HOME/registry/logs/[session]_[role]_$(date +%Y%m%d_%H%M%S).log
 
 # 2. Create summary of work completed
 echo "=== Agent Summary ===" >> [logfile]
@@ -409,7 +409,7 @@ tmux kill-window -t [session]:[window]
 
 ### Agent Logging Structure
 ```
-~/dev/Tmux-Orchestrator/registry/
+$ORCHESTRATOR_HOME/registry/
 ├── logs/            # Agent conversation logs
 ├── sessions.json    # Active session tracking
 └── notes/           # Orchestrator notes and summaries
@@ -608,20 +608,20 @@ When a command fails:
 #### Using send-claude-message.sh
 ```bash
 # Basic usage - ALWAYS use this instead of manual tmux commands
-/Users/cmacdonald/dev/Tmux-Orchestrator/send-claude-message.sh <target> "message"
+$ORCHESTRATOR_SEND_SCRIPT <target> "message"
 
 # Examples:
 # Send to a window
-/Users/cmacdonald/dev/Tmux-Orchestrator/send-claude-message.sh agentic-seek:3 "Hello Claude!"
+$ORCHESTRATOR_SEND_SCRIPT agentic-seek:3 "Hello Claude!"
 
 # Send to a specific pane in split-screen
-/Users/cmacdonald/dev/Tmux-Orchestrator/send-claude-message.sh tmux-orc:0.1 "Message to pane 1"
+$ORCHESTRATOR_SEND_SCRIPT tmux-orc:0.1 "Message to pane 1"
 
 # Send complex instructions
-/Users/cmacdonald/dev/Tmux-Orchestrator/send-claude-message.sh glacier-backend:0 "Please check the database schema for the campaigns table and verify all columns are present"
+$ORCHESTRATOR_SEND_SCRIPT glacier-backend:0 "Please check the database schema for the campaigns table and verify all columns are present"
 
 # Send status update requests
-/Users/cmacdonald/dev/Tmux-Orchestrator/send-claude-message.sh ai-chat:2 "STATUS UPDATE: What's your current progress on the authentication implementation?"
+$ORCHESTRATOR_SEND_SCRIPT ai-chat:2 "STATUS UPDATE: What's your current progress on the authentication implementation?"
 ```
 
 #### Why Use the Script?
@@ -632,7 +632,7 @@ When a command fails:
 5. **Consistent messaging**: All agents receive messages the same way
 
 #### Script Location and Usage
-- **Location**: `/Users/cmacdonald/dev/Tmux-Orchestrator/send-claude-message.sh`
+- **Location**: `$ORCHESTRATOR_SEND_SCRIPT`
 - **Permissions**: Already executable, ready to use
 - **Arguments**:
   - First: target (session:window or session:window.pane)
@@ -647,34 +647,34 @@ tmux send-keys -t project:0 "claude" Enter
 sleep 5
 
 # Then use the script for the briefing
-/Users/jasonedward/Coding/Tmux-Orchestrator/send-claude-message.sh project:0 "You are responsible for the frontend codebase. Please start by analyzing the current project structure and identifying any immediate issues."
+$ORCHESTRATOR_SEND_SCRIPT project:0 "You are responsible for the frontend codebase. Please start by analyzing the current project structure and identifying any immediate issues."
 ```
 
 ##### 2. Cross-Agent Coordination
 ```bash
 # Ask frontend agent about API usage
-/Users/cmacdonald/dev/Tmux-Orchestrator/send-claude-message.sh frontend:0 "Which API endpoints are you currently using from the backend?"
+$ORCHESTRATOR_SEND_SCRIPT frontend:0 "Which API endpoints are you currently using from the backend?"
 
 # Share info with backend agent
-/Users/cmacdonald/dev/Tmux-Orchestrator/send-claude-message.sh backend:0 "Frontend is using /api/v1/campaigns and /api/v1/flows endpoints"
+$ORCHESTRATOR_SEND_SCRIPT backend:0 "Frontend is using /api/v1/campaigns and /api/v1/flows endpoints"
 ```
 
 ##### 3. Status Checks
 ```bash
 # Quick status request
-/Users/cmacdonald/dev/Tmux-Orchestrator/send-claude-message.sh session:0 "Quick status update please"
+$ORCHESTRATOR_SEND_SCRIPT session:0 "Quick status update please"
 
 # Detailed status request
-/Users/cmacdonald/dev/Tmux-Orchestrator/send-claude-message.sh session:0 "STATUS UPDATE: Please provide: 1) Completed tasks, 2) Current work, 3) Any blockers"
+$ORCHESTRATOR_SEND_SCRIPT session:0 "STATUS UPDATE: Please provide: 1) Completed tasks, 2) Current work, 3) Any blockers"
 ```
 
 ##### 4. Providing Assistance
 ```bash
 # Share error information
-/Users/cmacdonald/dev/Tmux-Orchestrator/send-claude-message.sh session:0 "I see in your server window that port 3000 is already in use. Try port 3001 instead."
+$ORCHESTRATOR_SEND_SCRIPT session:0 "I see in your server window that port 3000 is already in use. Try port 3001 instead."
 
 # Guide stuck agents
-/Users/cmacdonald/dev/Tmux-Orchestrator/send-claude-message.sh session:0 "The error you're seeing is because the virtual environment isn't activated. Run 'source venv/bin/activate' first."
+$ORCHESTRATOR_SEND_SCRIPT session:0 "The error you're seeing is because the virtual environment isn't activated. Run 'source venv/bin/activate' first."
 ```
 
 #### OLD METHOD (DO NOT USE)
@@ -685,14 +685,14 @@ sleep 1
 tmux send-keys -t session:window Enter
 
 # ✅ DO THIS INSTEAD:
-/Users/cmacdonald/dev/Tmux-Orchestrator/send-claude-message.sh session:window "message"
+$ORCHESTRATOR_SEND_SCRIPT session:window "message"
 ```
 
 #### Checking for Responses
 After sending a message, check for the response:
 ```bash
 # Send message
-/Users/cmacdonald/dev/Tmux-Orchestrator/send-claude-message.sh session:0 "What's your status?"
+$ORCHESTRATOR_SEND_SCRIPT session:0 "What's your status?"
 
 # Wait a bit for response
 sleep 5

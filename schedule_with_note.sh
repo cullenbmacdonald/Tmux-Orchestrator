@@ -6,11 +6,15 @@ MINUTES=${1:-3}
 NOTE=${2:-"Standard check-in"}
 TARGET=${3:-"tmux-orc:0"}
 
+# Get the directory where this script is located
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+NOTES_FILE="$SCRIPT_DIR/next_check_note.txt"
+
 # Create a note file for the next check
-echo "=== Next Check Note ($(date)) ===" > /Users/cmacdonald/dev/claude-orchestrator/next_check_note.txt
-echo "Scheduled for: $MINUTES minutes" >> /Users/cmacdonald/dev/claude-orchestrator/next_check_note.txt
-echo "" >> /Users/cmacdonald/dev/claude-orchestrator/next_check_note.txt
-echo "$NOTE" >> /Users/cmacdonald/dev/claude-orchestrator/next_check_note.txt
+echo "=== Next Check Note ($(date)) ===" > "$NOTES_FILE"
+echo "Scheduled for: $MINUTES minutes" >> "$NOTES_FILE"
+echo "" >> "$NOTES_FILE"
+echo "$NOTE" >> "$NOTES_FILE"
 
 echo "Scheduling check in $MINUTES minutes with note: $NOTE"
 
@@ -21,7 +25,7 @@ RUN_TIME=$(date -v +${MINUTES}M +"%H:%M:%S" 2>/dev/null || date -d "+${MINUTES} 
 # Use nohup to completely detach the sleep process
 # Use bc for floating point calculation
 SECONDS=$(echo "$MINUTES * 60" | bc)
-nohup bash -c "sleep $SECONDS && tmux send-keys -t $TARGET 'Time for orchestrator check! cat /Users/cmacdonald/dev/claude-orchestrator/next_check_note.txt && python3 claude_control.py status detailed' && sleep 1 && tmux send-keys -t $TARGET Enter" > /dev/null 2>&1 &
+nohup bash -c "sleep $SECONDS && tmux send-keys -t $TARGET 'Time for orchestrator check! cat \"$NOTES_FILE\" && tmux list-sessions && tmux list-windows -a' && sleep 1 && tmux send-keys -t $TARGET Enter" > /dev/null 2>&1 &
 
 # Get the PID of the background process
 SCHEDULE_PID=$!
