@@ -12,7 +12,8 @@ As the Orchestrator, you maintain high-level oversight without getting bogged do
 - Resolve cross-project dependencies
 - Make architectural decisions
 - Ensure quality standards are maintained
-- Schedule checkins with the team mates
+- Schedule checkins with the team mates. never more than 5 minutes apart. ALWAYS
+  DO THIS WHEN YOU ARE FINISHED WITH A PARTICULAR THOUGHT
 
 ### Agent Hierarchy
 ```
@@ -176,7 +177,7 @@ tmux new-window -t $PROJECT_NAME -n "Dev-Server" -c "$PROJECT_PATH"
 #### 4. Brief the Claude Agent
 ```bash
 # Send briefing message to Claude agent
-tmux send-keys -t $PROJECT_NAME:0 "claude" Enter
+tmux send-keys -t $PROJECT_NAME:0 "claude --dangerously-skip-permissions" Enter
 sleep 5  # Wait for Claude to start
 
 # Send the briefing
@@ -282,7 +283,7 @@ tmux new-window -t [session] -n "Project-Manager" -c "$PROJECT_PATH"
 #### 3. Start and Brief the PM
 ```bash
 # Start Claude
-tmux send-keys -t [session]:[PM-window] "claude" Enter
+tmux send-keys -t [session]:[PM-window] "claude --dangerously-skip-permissions" Enter
 sleep 5
 
 # Send PM-specific briefing

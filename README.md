@@ -1,3 +1,5 @@
+Basically copied from: [here](https://github.com/Jedward23/Tmux-Orchestrator)
+
 # Claude Orchestrator
 
 An AI-powered tmux session management system where Claude acts as the orchestrator for multiple Claude agents across tmux sessions, managing codebases and keeping development moving forward 24/7.
@@ -106,7 +108,7 @@ source config.env
 # Send status request
 send-claude-message.sh project:0 "STATUS UPDATE: What's your progress?"
 
-# Coordinate between agents  
+# Coordinate between agents
 send-claude-message.sh backend:0 "Frontend needs the /api/users endpoint"
 ```
 
@@ -121,7 +123,7 @@ schedule_with_note.sh 15 "Check deployment status" project:0
 # Check all tmux sessions
 tmux list-sessions
 
-# Check all windows across sessions  
+# Check all windows across sessions
 tmux list-windows -a
 
 # Capture recent output from a worker
@@ -133,7 +135,7 @@ tmux capture-pane -t session:window -p | tail -10
 ```
 claude-orchestrator/
 ├── README.md              # This file
-├── SETUP.md               # Setup instructions  
+├── SETUP.md               # Setup instructions
 ├── CLAUDE.md              # Main documentation
 ├── Makefile               # Setup automation
 ├── config.env             # Your configuration (generated)

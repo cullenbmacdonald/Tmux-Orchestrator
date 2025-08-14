@@ -1,2 +1,2 @@
-PROJECT_NAME: twitter-clone
-SPEC: a very simple clone of twitter
+PROJECT_NAME: example project
+SPEC: a description with multiple lines of what the project is

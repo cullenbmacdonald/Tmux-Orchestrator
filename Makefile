@@ -121,21 +121,6 @@ clean:
 	@rm -f schedule_with_note.sh.backup
 	@echo "✅ Cleanup complete"
 
-.PHONY: docs
-docs:
-	@echo "📚 Opening documentation..."
-	@echo "Main documentation is in CLAUDE.md"
-	@echo "After setup, key files:"
-	@echo "  - config.env: Your user-specific configuration"
-	@echo "  - send-claude-message.sh: Send messages to Claude agents"
-	@echo "  - schedule_with_note.sh: Schedule orchestrator check-ins"
-	@echo ""
-	@echo "Core workflow:"
-	@echo "  1. Create tmux sessions/windows for workers"
-	@echo "  2. Use send-claude-message.sh to communicate"
-	@echo "  3. Use schedule_with_note.sh for check-ins"
-	@echo "  4. Monitor with native tmux commands"
-
 # Combined setup target that does everything
 .PHONY: setup-all
 setup-all: config make-scripts-executable update-scripts install-deps test-setup
